@@ -1,0 +1,1552 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <title>Documentación técnica - SIPEMO / SipemoDevel2</title>
+
+    <style>
+        /* ======================================
+           ok aquí van las variables base del tema
+           básicamente aquí definimos colores y fondos
+           para no andar repitiendo todo por todos lados
+        ====================================== */
+        :root {
+            --bg: #0b1020;
+            --panel: #121a31;
+            --panel2: #0f1730;
+            --text: #e8eefc;
+            --muted: #a9b6d3;
+            --line: #263250;
+            --accent: #58a6ff;
+            --good: #2fbf71;
+            --warn: #f5b942;
+            --bad: #ff6b6b;
+            --code: #0a1124;
+        }
+
+        /* ======================================
+           aquí hacemos un pequeño reset
+           nomás para que todo arranque parejo
+        ====================================== */
+        * {
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            margin: 0;
+            font-family: Inter, Segoe UI, Arial, sans-serif;
+            background: linear-gradient(180deg, #09101f, #0f1630);
+            color: var(--text);
+            line-height: 1.55;
+        }
+
+        a {
+            color: var(--accent);
+            text-decoration: none;
+        }
+
+        a:hover {
+            text-decoration: underline;
+        }
+
+        /* ======================================
+           estructura general del layout
+           aquí se controla el ancho y los espacios principales
+        ====================================== */
+        .container {
+            max-width: 1320px;
+            margin: 0 auto;
+            padding: 28px;
+        }
+
+        .hero {
+            background: linear-gradient(135deg, #111a33, #17254a 60%, #1e315d);
+            border: 1px solid var(--line);
+            border-radius: 20px;
+            padding: 32px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.25);
+        }
+
+        /* ======================================
+           títulos y texto
+           aquí nomás damos jerarquía visual
+        ====================================== */
+        h1,
+        h2,
+        h3,
+        h4 {
+            margin: 0 0 12px;
+            line-height: 1.2;
+        }
+
+        h1 {
+            font-size: 34px;
+        }
+
+        h2 {
+            font-size: 26px;
+            margin-top: 36px;
+        }
+
+        h3 {
+            font-size: 20px;
+            margin-top: 28px;
+        }
+
+        h4 {
+            font-size: 16px;
+            margin-top: 22px;
+        }
+
+        p,
+        li {
+            color: var(--text);
+        }
+
+        .muted {
+            color: var(--muted);
+        }
+
+        /* ======================================
+           rejilla y tarjetas
+           esto arma las cards en bloques acomodados
+        ====================================== */
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(4, minmax(0, 1fr));
+            gap: 14px;
+            margin-top: 18px;
+        }
+
+        .card {
+            background: rgba(18, 26, 49, 0.88);
+            border: 1px solid var(--line);
+            border-radius: 16px;
+            padding: 18px;
+        }
+
+        /* ======================================
+           badges de estado
+           para marcar algo bueno, advertencia o malo
+        ====================================== */
+        .badge {
+            display: inline-block;
+            padding: 5px 10px;
+            border-radius: 999px;
+            font-size: 12px;
+            font-weight: 700;
+        }
+
+        .good {
+            background: rgba(47, 191, 113, 0.15);
+            color: #87e7af;
+            border: 1px solid rgba(47, 191, 113, 0.35);
+        }
+
+        .warn {
+            background: rgba(245, 185, 66, 0.15);
+            color: #ffd17b;
+            border: 1px solid rgba(245, 185, 66, 0.35);
+        }
+
+        .bad {
+            background: rgba(255, 107, 107, 0.15);
+            color: #ffaaaa;
+            border: 1px solid rgba(255, 107, 107, 0.35);
+        }
+
+        /* ======================================
+           bloques de código
+           esto es para que los pre y code se vean más limpios
+        ====================================== */
+        pre,
+        code.block {
+            background: var(--code);
+            border: 1px solid var(--line);
+            border-radius: 14px;
+            padding: 16px;
+            overflow: auto;
+            color: #dbe7ff;
+            display: block;
+            white-space: pre-wrap;
+        }
+
+        /* ======================================
+           utilidades visuales sueltas
+           aquí viven clases pequeñas que ayudan al layout
+        ====================================== */
+        .toc {
+            columns: 2;
+            column-gap: 24px;
+        }
+
+        .kpi {
+            font-size: 28px;
+            font-weight: 800;
+            margin-bottom: 6px;
+        }
+
+        .callout {
+            border-left: 4px solid var(--accent);
+            padding: 14px 16px;
+            background: rgba(88, 166, 255, 0.08);
+            border-radius: 10px;
+            margin: 16px 0;
+        }
+
+        .small {
+            font-size: 12px;
+            color: var(--muted);
+        }
+
+        /* ======================================
+           tablas
+           aquí se arma el estilo general para todas las tablas
+        ====================================== */
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 16px 0 24px;
+            background: rgba(18, 26, 49, 0.72);
+            border: 1px solid var(--line);
+            border-radius: 14px;
+            overflow: hidden;
+        }
+
+        th,
+        td {
+            padding: 10px 12px;
+            border-bottom: 1px solid var(--line);
+            vertical-align: top;
+            text-align: left;
+            font-size: 14px;
+        }
+
+        th {
+            background: #182445;
+            color: #dfe8ff;
+        }
+
+        /* ======================================
+           details y summary
+           esto es para los bloques desplegables
+        ====================================== */
+        details {
+            background: rgba(12, 18, 35, 0.6);
+            border: 1px solid var(--line);
+            border-radius: 14px;
+            padding: 14px 16px;
+            margin: 12px 0;
+        }
+
+        summary {
+            cursor: pointer;
+            font-weight: 700;
+        }
+
+        /* ======================================
+           responsivo
+           aquí nomás ajustamos columnas y padding
+           para que no se rompa en pantallas chicas
+        ====================================== */
+        @media (max-width: 1100px) {
+            .grid {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+            }
+
+            .toc {
+                columns: 1;
+            }
+        }
+
+        @media (max-width: 700px) {
+            .grid {
+                grid-template-columns: 1fr;
+            }
+
+            .container {
+                padding: 16px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <!-- ======================================
+         contenedor principal
+         aquí vive todo el documento ya montado
+    ====================================== -->
+    <div class="container">
+
+        <!-- ======================================
+             encabezado principal
+             esto es la portada rápida del documento
+        ====================================== -->
+        <section class="hero">
+            <h1>Documentación técnica del proyecto SIPEMO / SipemoDevel2</h1>
+
+            <p class="muted">
+                Documento de desarrollado. Enfoque: arquitectura, flujo, persistencia,
+                frontend, seguridad, inventario y consistencia interna.
+            </p>
+
+            <div style="margin-top: 18px;">
+                <span class="badge good">
+                    Núcleo visible de login + layout + PPL + personales + procesos + egresos
+                </span>
+            </div>
+        </section>
+
+        <!-- ======================================
+             índice del documento
+             esto solo ayuda a brincar rápido entre secciones
+        ====================================== -->
+        <h2>Índice</h2>
+
+        <div class="card toc">
+            <p><a href="#resumen">1. Resumen ejecutivo</a></p>
+            <p><a href="#alcance">2. Alcance y metodología</a></p>
+            <p><a href="#estructura">3. Estructura del proyecto</a></p>
+            <p><a href="#arquitectura">4. Arquitectura y patrones</a></p>
+            <p><a href="#flujo">5. Flujo del sistema</a></p>
+            <p><a href="#persistencia">6. Base de datos y persistencia</a></p>
+            <p><a href="#seguridad">7. Seguridad</a></p>
+            <p><a href="#inconsistencias">8. Componentes faltantes e inconsistencias</a></p>
+            <p><a href="#archivos">9. Análisis detallado por archivo</a></p>
+            <p><a href="#inventario">10. Inventario total</a></p>
+        </div>
+
+        <!-- ======================================
+             resumen ejecutivo
+             aquí se cuenta en corto qué es el proyecto
+        ====================================== -->
+        <h2 id="resumen">1. Resumen ejecutivo</h2>
+
+        <div class="card">
+            <p>
+                El proyecto es un <strong>monolito PHP administrativo</strong> para gestión
+                penitenciaria bajo la denominación <strong>SIPEMO</strong>. El núcleo visible
+                cubre autenticación, layout principal, búsqueda/localización de PPL, captura y
+                edición de datos personales, perfil integral, procesos jurídicos, egreso/externación,
+                incidencias, traslados y administración de usuarios.
+            </p>
+
+            <p>
+                La implementación sigue un <strong>MVC ligero</strong>: los <em>controllers</em>
+                traducen request/session a operaciones de negocio, los <em>models</em> encapsulan
+                acceso a datos con PDO y las <em>views</em> mezclan PHP + HTML + JS con un enfoque
+                clásico de render del lado servidor.
+            </p>
+
+            <p>
+                El frontend usa <strong>jQuery, DataTables, Select2, SweetAlert, DatePicker,
+                Dropzone y ApexCharts</strong>. La UX está resuelta mediante vistas renderizadas
+                inicialmente en servidor y múltiples endpoints AJAX para refresco parcial.
+            </p>
+        </div>
+
+        <!-- ======================================
+             alcance y metodología
+             aquí se explica qué sí se revisó
+        ====================================== -->
+        <h2 id="alcance">2. Alcance y metodología</h2>
+
+        <div class="card">
+            <ul>
+                <li>Se analizaron entrypoints, controllers, models, views, JS custom, logs y dependencias.</li>
+                <li>Se documentó el flujo real visible entre login, template, navegación modular, consultas PPL y formularios.</li>
+            </ul>
+        </div>
+
+        <!-- ======================================
+             estructura del proyecto
+             aquí se ve el árbol y quién hace qué
+        ====================================== -->
+        <h2 id="estructura">3. Estructura del proyecto</h2>
+
+        <div class="card">
+            <h3>Árbol principal</h3>
+
+            <pre>/
+├── index.php
+├── login.php
+├── logout.php
+├── ajax/
+├── controller/
+├── model/
+├── log/
+├── view/
+│   ├── assets/
+│   ├── custom/
+│   ├── font/
+│   ├── images/
+│   ├── modules/
+│   ├── reports/
+│   ├── structure/
+│   ├── template.view.php
+│   └── 404.html</pre>
+
+            <h3>Responsabilidad por carpeta</h3>
+
+            <table>
+                <thead>
+                    <tr>
+                        <th>Ruta</th>
+                        <th>Responsabilidad</th>
+                        <th>Lectura técnica</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>index.php / login.php / logout.php</td>
+                        <td>Puntos de entrada</td>
+                        <td>Bootstrap, autenticación y cierre de sesión.</td>
+                    </tr>
+                    <tr>
+                        <td>controller/</td>
+                        <td>Orquestación</td>
+                        <td>Controla login, catálogos, personas, PPL, utilerías, restricciones y usuarios.</td>
+                    </tr>
+                    <tr>
+                        <td>model/</td>
+                        <td>Persistencia</td>
+                        <td>Consultas y actualizaciones directas vía PDO sobre PostgreSQL y MySQL.</td>
+                    </tr>
+                    <tr>
+                        <td>ajax/</td>
+                        <td>Endpoints parciales</td>
+                        <td>Respuestas JSON o HTML fragment consumidas por JS del frontend.</td>
+                    </tr>
+                    <tr>
+                        <td>view/template.view.php</td>
+                        <td>Layout maestro</td>
+                        <td>Navbar, sidebar, breadcrumb, módulo dinámico y carga condicional de scripts.</td>
+                    </tr>
+                    <tr>
+                        <td>view/structure/</td>
+                        <td>Fragmentos comunes</td>
+                        <td>Navbar, sidebar, footer y piezas repetibles del layout.</td>
+                    </tr>
+                    <tr>
+                        <td>view/modules/</td>
+                        <td>Casos de uso</td>
+                        <td>Ingresos, Personales, Jurídico, Medica, Traslados, Usuarios, Reportes, etc.</td>
+                    </tr>
+                    <tr>
+                        <td>view/custom/</td>
+                        <td>Lógica frontend</td>
+                        <td>Eventos jQuery, AJAX, DataTables, modales y validación visual.</td>
+                    </tr>
+                    <tr>
+                        <td>view/assets/</td>
+                        <td>Vendor frontend</td>
+                        <td>Bootstrap y 80+ librerías/plugins de UI.</td>
+                    </tr>
+                    <tr>
+                        <td>view/reports/</td>
+                        <td>PDF / impresión</td>
+                        <td>Base FPDF y vista de impresión.</td>
+                    </tr>
+                    <tr>
+                        <td>view/images/</td>
+                        <td>Estáticos</td>
+                        <td>Logos, placeholders, fondos y un PDF laboral 2024-2025.</td>
+                    </tr>
+                    <tr>
+                        <td>log/</td>
+                        <td>Bitácora</td>
+                        <td>Registra intentos exitosos y fallidos de autenticación.</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <!-- ======================================
+             arquitectura y patrones
+             aquí va la parte de diseño general del sistema
+        ====================================== -->
+        <h2 id="arquitectura">4. Arquitectura y patrones</h2>
+
+        <div class="card">
+            <ul>
+                <li><strong>Arquitectura predominante:</strong> monolito PHP tradicional con separación tipo MVC ligera.</li>
+                <li><strong>Routing:</strong> query string sobre <code>index.php</code> con parámetros <code>mod</code> y <code>opt</code>.</li>
+                <li><strong>Render:</strong> server-side rendering con enriquecimiento AJAX.</li>
+                <li><strong>Persistencia:</strong> PostgreSQL para dominio penitenciario; MySQL para usuarios/archivos/combustible.</li>
+                <li><strong>Acoplamiento:</strong> alto acoplamiento entre vistas PHP, JS custom y estructuras de tablas.</li>
+            </ul>
+
+            <table>
+                <thead>
+                    <tr>
+                        <th>Patrón</th>
+                        <th>Evidencia</th>
+                        <th>Lectura</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>Front Controller</td>
+                        <td>index.php + templateController</td>
+                        <td>Todo el flujo principal converge en un bootstrap único.</td>
+                    </tr>
+                    <tr>
+                        <td>MVC ligero</td>
+                        <td>controller/, model/, view/</td>
+                        <td>No hay framework formal, pero sí separación operativa por capas.</td>
+                    </tr>
+                    <tr>
+                        <td>Template composition</td>
+                        <td>template.view.php + structure/*</td>
+                        <td>La página final se arma por includes de fragmentos comunes.</td>
+                    </tr>
+                    <tr>
+                        <td>Server-side + AJAX</td>
+                        <td>view/modules + ajax/* + view/custom/*</td>
+                        <td>Render inicial completo y luego interacción incremental.</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <!-- ======================================
+             flujo del sistema
+             aquí ya contamos cómo va caminando la app
+        ====================================== -->
+        <h2 id="flujo">5. Flujo del sistema</h2>
+
+        <div class="card">
+            <h3>5.1 Autenticación</h3>
+
+            <ol>
+                <li><code>login.php</code> incluye <code>controller/login.controller.php</code>.</li>
+                <li>Instancia <code>loginController</code>.</li>
+                <li>En POST ejecuta <code>ctrLoginUsuario()</code>.</li>
+                <li>El controlador consulta <code>siie_usuarios</code> y calcula hash con <code>encrypt_password_max_segurity()</code>.</li>
+                <li>Si credenciales correctas, llena variables <code>MM_*</code>, registra log y redirige a <code>index.php?opt=Busqueda&amp;arg=PPL</code>.</li>
+            </ol>
+
+            <h3>5.2 Bootstrap principal</h3>
+
+            <ol>
+                <li><code>index.php</code> incluye <code>controller/restring.controller.php</code>.</li>
+                <li>Si hay sesión, incluye modelos y controladores principales.</li>
+                <li>Instancia <code>templateController</code> y llama <code>ctrTemplate()</code>.</li>
+                <li><code>view/template.view.php</code> resuelve la vista a incluir con base en <code>mod</code> y <code>opt</code>.</li>
+            </ol>
+
+            <h3>5.3 Flujo del template</h3>
+
+            <ul>
+                <li>Carga navbar y sidebar.</li>
+                <li>Muestra breadcrumb con <code>arg</code> y <code>opt</code>.</li>
+                <li>Calcula <code>$modules='modules/'.$mod.'/';</code></li>
+                <li>Arma <code>$route = isset($opt) ? $modules.$opt.'.view.php' : $modules.'index.php';</code></li>
+                <li>Incluye scripts específicos por módulo al final.</li>
+            </ul>
+
+            <h3>5.4 Interacción entre módulos</h3>
+
+            <table>
+                <thead>
+                    <tr>
+                        <th>Caso</th>
+                        <th>Vista</th>
+                        <th>Backend visible</th>
+                        <th>Estado</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>Búsqueda / localización PPL</td>
+                        <td>Ingresos/Busqueda.view.php</td>
+                        <td>PplController + pplModel + ajax/busqueda.ajax.php</td>
+                        <td>Visible y razonablemente completo.</td>
+                    </tr>
+                    <tr>
+                        <td>Nuevo ingreso</td>
+                        <td>Ingresos/NuevoIngreso.view.php</td>
+                        <td>Catálogos + JS + referencia a ingresosController</td>
+                        <td>Parcial; controlador ausente.</td>
+                    </tr>
+                    <tr>
+                        <td>Personales</td>
+                        <td>Ingresos/Personales.view.php</td>
+                        <td>PersonaController + PplController</td>
+                        <td>Es una de las partes más completas del snapshot.</td>
+                    </tr>
+                    <tr>
+                        <td>Perfil</td>
+                        <td>Profile.view.php</td>
+                        <td>PplController + pplModel</td>
+                        <td>Consolida datos personales, ingreso, procesos, referencias, fotos, etc.</td>
+                    </tr>
+                    <tr>
+                        <td>Procesos jurídicos</td>
+                        <td>Juridico/Procesos.view.php</td>
+                        <td>CatalogosController + ProcesoController referenciado</td>
+                        <td>Parcial; falta backend jurídico.</td>
+                    </tr>
+                    <tr>
+                        <td>Externación</td>
+                        <td>Externacion.view.php</td>
+                        <td>PplController::ctrNuevoEgreso</td>
+                        <td>Visible en backend.</td>
+                    </tr>
+                    <tr>
+                        <td>Traslados</td>
+                        <td>Traslados/List.view.php / Trasladar.view.php</td>
+                        <td>trasladosController referenciado + JS presente</td>
+                    </tr>
+                    <tr>
+                        <td>Usuarios</td>
+                        <td>Usuarios/Usuarios.view.php</td>
+                        <td>ControladorUsuarios + ModeloUsuarios + ajax/usuarios.ajax.php</td>
+                        <td>Parcialmente visible.</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <!-- ======================================
+             persistencia y base de datos
+             aquí aterrizamos cómo se conectan los datos
+        ====================================== -->
+        <h2 id="persistencia">6. Base de datos y persistencia</h2>
+
+        <div class="card">
+            <h3>Conexiones detectadas</h3>
+
+            <table>
+                <thead>
+                    <tr>
+                        <th>Método</th>
+                        <th>Motor</th>
+                        <th>Propósito</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><code>Conexion::sipemo_conexion()</code></td>
+                        <td>PostgreSQL</td>
+                        <td>Dominio penitenciario principal: persona, ingreso, procesos, catálogos, traslados, egresos, etc.</td>
+                    </tr>
+                    <tr>
+                        <td><code>Conexion::archivo_conexion()</code></td>
+                        <td>MySQL</td>
+                        <td>Usuarios del sistema y lógica auxiliar de archivo.</td>
+                    </tr>
+                    <tr>
+                        <td><code>Conexion::combustible_conexion()</code></td>
+                        <td>MySQL</td>
+                        <td>Módulo combustible, referenciado pero sin backend completo en el snapshot.</td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <h3>Esquemas/tablas observados</h3>
+
+            <table>
+                <thead>
+                    <tr>
+                        <th>Esquema</th>
+                        <th>Entidades visibles</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><code>ppl</code></td>
+                        <td>persona, domicilio, ingreso, referencias, domicilio_referencia, escolaridad, ocupacion, otros_nombres, fotos, huellas, traslados, egresos, dialectos, idiomas_ppl</td>
+                    </tr>
+                    <tr>
+                        <td><code>proceso</code></td>
+                        <td>proceso, delitos, sentencia, libertad, delito_agraviado, agraviado, instancia</td>
+                    </tr>
+                    <tr>
+                        <td><code>catalogos</code></td>
+                        <td>pais, estado, municipio, etnia, religion, escolaridad, ocupacion, parentesco, tipo_sangre, motivo_movimiento, motivo_libertad, delito, modalidad, etc.</td>
+                    </tr>
+                    <tr>
+                        <td><code>centros</code></td>
+                        <td>centro</td>
+                    </tr>
+                    <tr>
+                        <td><code>criminologia</code></td>
+                        <td>asociaciones_delictuosas</td>
+                    </tr>
+                    <tr>
+                        <td><code>instituciones</code></td>
+                        <td>institucion</td>
+                    </tr>
+                    <tr>
+                        <td><code>siie</code></td>
+                        <td>siie_usuarios</td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <h3>Relaciones funcionales inferidas</h3>
+
+            <ul>
+                <li><code>ppl.persona</code> es la entidad central del dominio.</li>
+                <li><code>ppl.ingreso</code> vincula persona con centro, fecha/hora y status.</li>
+                <li><code>proceso.proceso</code> modela causas/expedientes judiciales por persona.</li>
+                <li><code>proceso.sentencia</code>, <code>proceso.libertad</code> y <code>proceso.delitos</code> expanden la dimensión jurídica.</li>
+                <li><code>catalogos.*</code> suministra descripciones maestras para UI y reportes.</li>
+                <li><code>siie_usuarios</code> soporta autenticación y administración de usuarios.</li>
+            </ul>
+        </div>
+
+        <!-- ======================================
+             seguridad
+             aquí están los puntos delicados del sistema
+        ====================================== -->
+        <h2 id="seguridad">7. Seguridad</h2>
+
+        <div class="card">
+            <ul>
+                <li>Las credenciales de base de datos están embebidas en texto plano en <code>model/conexion.model.php</code>.</li>
+                <li>El control de acceso principal depende de variables de sesión <code>MM_*</code>.</li>
+                <li><code>restring.controller.php</code> bloquea acceso sin sesión y limita opciones para el rol <code>Consulta</code>.</li>
+                <li>No se observan tokens CSRF en formularios críticos.</li>
+                <li>La validación de entrada es heterogénea: algunos puntos usan <code>preg_match</code>, otros consumen request directamente.</li>
+                <li>Hay SQL dinámico donde el nombre de tabla y algunas partes de la consulta se construyen por concatenación.</li>
+                <li>No se observa rotación explícita de session ID al autenticar.</li>
+            </ul>
+
+            <h3>Variables de sesión relevantes</h3>
+
+            <table>
+                <thead>
+                    <tr>
+                        <th>Variable</th>
+                        <th>Uso</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><code>MM_SESSION</code></td>
+                        <td>bandera de autenticación</td>
+                    </tr>
+                    <tr>
+                        <td><code>MM_id</code></td>
+                        <td>id del usuario actual</td>
+                    </tr>
+                    <tr>
+                        <td><code>MM_Username</code></td>
+                        <td>usuario/login</td>
+                    </tr>
+                    <tr>
+                        <td><code>MM_NOMBRE</code></td>
+                        <td>nombre mostrado en navbar</td>
+                    </tr>
+                    <tr>
+                        <td><code>MM_UserGroup</code></td>
+                        <td>rol del usuario</td>
+                    </tr>
+                    <tr>
+                        <td><code>MM_UserCepe</code></td>
+                        <td>centro penitenciario asociado al usuario</td>
+                    </tr>
+                    <tr>
+                        <td><code>MM_UserModules</code></td>
+                        <td>módulos habilitados</td>
+                    </tr>
+                    <tr>
+                        <td><code>MM_UserApp</code></td>
+                        <td>aplicación / ámbito</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <!-- ======================================
+             inconsistencias y faltantes
+             aquí básicamente salen los huecos del snapshot
+        ====================================== -->
+        <h2 id="inconsistencias">8. Componentes faltantes e inconsistencias</h2>
+
+        <div class="card">
+            <h3>Clases/backend referenciados pero no incluidos</h3>
+
+            <table>
+                <thead>
+                    <tr>
+                        <th>Referencia</th>
+                        <th>Tipo</th>
+                        <th>Impacto</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><code>expedienteModel</code></td>
+                        <td>Modelo</td>
+                        <td>Rompe el endpoint <code>ajax/file.ajax.php</code>.</td>
+                    </tr>
+                    <tr>
+                        <td><code>expedientesController</code></td>
+                        <td>Controller</td>
+                        <td>Afecta dashboard/expedientes y búsqueda de expedientes.</td>
+                    </tr>
+                    <tr>
+                        <td><code>EstadiscaController</code></td>
+                        <td>Controller</td>
+                        <td>Deja incompleto el dashboard estadístico.</td>
+                    </tr>
+                    <tr>
+                        <td><code>ProcesoController</code></td>
+                        <td>Controller</td>
+                        <td>Incompleta toda la capa jurídica.</td>
+                    </tr>
+                    <tr>
+                        <td><code>IngresosController</code> / <code>ingresosController</code></td>
+                        <td>Controller</td>
+                        <td>Afecta altas/consultas de ingresos.</td>
+                    </tr>
+                    <tr>
+                        <td><code>trasladosController</code></td>
+                        <td>Controller</td>
+                        <td>Afecta traslados pendientes y generación de traslado.</td>
+                    </tr>
+                    <tr>
+                        <td><code>IncidenciasController</code></td>
+                        <td>Controller</td>
+                        <td>Afecta seguridad/incidencias.</td>
+                    </tr>
+                    <tr>
+                        <td><code>SaludController</code></td>
+                        <td>Controller</td>
+                        <td>Afecta área médica.</td>
+                    </tr>
+                    <tr>
+                        <td><code>EducativaController</code></td>
+                        <td>Controller</td>
+                        <td>Afecta módulo educativa.</td>
+                    </tr>
+                    <tr>
+                        <td><code>combustibleController</code></td>
+                        <td>Controller</td>
+                        <td>Afecta módulo combustible.</td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <h3>Endpoints AJAX referenciados pero ausentes</h3>
+
+            <ul>
+                <li><code>ajax/biometria.ajax.php</code></li>
+                <li><code>ajax/catalogos.ajax.php</code></li>
+                <li><code>ajax/expediente.ajax.php</code></li>
+                <li><code>ajax/incidencia.ajax.php</code></li>
+                <li><code>ajax/ingreso.ajax.php</code></li>
+                <li><code>ajax/proceso.ajax.php</code></li>
+                <li><code>ajax/scroll.ajax.php</code></li>
+                <li><code>ajax/traslado.ajax.php</code></li>
+            </ul>
+
+            <h3>Problemas de routing</h3>
+
+            <ul>
+                <li>El template asume rutas del tipo <code>modules/&lt;mod&gt;/&lt;opt&gt;.view.php</code>, pero varias ligas apuntan a combinaciones que no existen físicamente.</li>
+                <li>Hay diferencias de mayúsculas/minúsculas como <code>Profile.view.php</code> vs enlaces <code>profile</code>; esto en Linux rompería.</li>
+                <li>Existen rutas sin <code>mod</code> que intentan resolver módulos realmente ubicados dentro de subcarpetas.</li>
+            </ul>
+
+            <h3>Observaciones puntuales de calidad de código</h3>
+
+            <ul>
+                <li><code>ajax/busqueda.ajax.php</code> y <code>ajax/ppls.ajax.php</code> usan <code>$respuesta[0]</code> dentro de bucles, lo que sugiere bug de indexado.</li>
+                <li><code>controller/persona.controller.php</code> contiene <code>case 'religion'||'preferencia'</code>, construcción inválida como doble caso lógico.</li>
+                <li><code>controller/utils.controller.php</code> guarda fotos en <code>vistas/</code>, mientras el proyecto actual usa <code>view/</code>.</li>
+                <li><code>view/template.view.php</code> referencia scripts no incluidos como <code>view/custom/procesos.js</code>.</li>
+                <li>Existen muchos archivos <code>.bak</code>, <code>.old</code> y variantes temporales que evidencian mantenimiento manual sobre base viva.</li>
+            </ul>
+        </div>
+
+        <!-- ======================================
+             análisis por archivo
+             aquí ya bajamos al detalle más fino
+        ====================================== -->
+        <h2 id="archivos">9. Análisis detallado por archivo</h2>
+
+        <div class="card">
+            <p>
+                Se documentan primero los archivos de negocio visibles. Los assets de terceros
+                se tratan como dependencias y se listan en inventario.
+            </p>
+        </div>
+
+        <!-- ======================================
+             entry points
+             aquí empieza el recorrido por piezas clave
+        ====================================== -->
+        <h3>9.1 Entry points</h3>
+
+        <details open>
+            <summary>index.php</summary>
+            <p><strong>Propósito:</strong> bootstrap principal del sistema.</p>
+            <p><strong>Interacción:</strong> incluye restricción de acceso, define constante URL, carga modelos/controladores cuando existe sesión y delega el render a <code>templateController</code>.</p>
+            <p><strong>Flujo:</strong> sesión -&gt; includes -&gt; instancia de templateController -&gt; <code>ctrTemplate()</code>.</p>
+            <p><strong>Archivos clave:</strong> <code>controller/restring.controller.php</code>, <code>model/usuarios.model.php</code>, <code>model/catalogos.model.php</code>, <code>model/persona.model.php</code>, <code>model/ppl.model.php</code>, <code>controller/utils.controller.php</code>, <code>controller/usuarios.controller.php</code>, <code>controller/catalogos.controller.php</code>, <code>controller/persona.controller.php</code>, <code>controller/ppl.controller.php</code>, <code>controller/template.controller.php</code>.</p>
+        </details>
+
+        <details>
+            <summary>login.php</summary>
+            <p><strong>Propósito:</strong> pantalla de autenticación y dispatcher del login.</p>
+            <p><strong>Interacción:</strong> instancia <code>loginController</code>; si POST, ejecuta <code>ctrLoginUsuario()</code>. Después renderiza formulario de usuario/contraseña, modal de bienvenida y JS <code>view/custom/login.js</code>.</p>
+            <p><strong>Variables importantes:</strong> <code>loginUser</code>, <code>loginPass</code>.</p>
+        </details>
+
+        <details>
+            <summary>logout.php</summary>
+            <p><strong>Propósito:</strong> cierre de sesión.</p>
+            <p><strong>Interacción:</strong> llama <code>loginDestroy()</code> y muestra confirmación visual.</p>
+        </details>
+
+        <!-- ======================================
+             controllers
+             aquí está la lógica que mueve casi todo
+        ====================================== -->
+        <h3>9.2 Controllers</h3>
+
+        <details>
+            <summary>controller/login.controller.php</summary>
+            <p><strong>Responsabilidad:</strong> autenticación y destrucción de sesión.</p>
+
+            <table>
+                <thead>
+                    <tr>
+                        <th>Método</th>
+                        <th>Qué hace</th>
+                        <th>Parámetros</th>
+                        <th>Retorno</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><code>ctrLoginUsuario()</code></td>
+                        <td>Valida usuario, calcula hash, compara credenciales, llena sesión, escribe logs y redirige.</td>
+                        <td>usa <code>$_POST</code></td>
+                        <td>flujo por redirect</td>
+                    </tr>
+                    <tr>
+                        <td><code>loginDestroy()</code></td>
+                        <td>Destruye la sesión actual.</td>
+                        <td>sin parámetros</td>
+                        <td>sin retorno útil</td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <p><strong>Variables clave:</strong> <code>MM_SESSION</code>, <code>MM_id</code>, <code>MM_Username</code>, <code>MM_NOMBRE</code>, <code>MM_UserGroup</code>, <code>MM_UserCepe</code>.</p>
+        </details>
+
+        <details>
+            <summary>controller/restring.controller.php</summary>
+            <p><strong>Responsabilidad:</strong> control de acceso.</p>
+            <p><strong>Qué resuelve:</strong> evita acceso sin sesión y restringe operaciones al rol <code>Consulta</code>.</p>
+        </details>
+
+        <details>
+            <summary>controller/template.controller.php</summary>
+            <p><strong>Responsabilidad:</strong> encapsular la carga de <code>view/template.view.php</code>.</p>
+            <p><strong>Método:</strong> <code>ctrTemplate()</code>.</p>
+        </details>
+
+        <details>
+            <summary>controller/catalogos.controller.php</summary>
+            <p><strong>Responsabilidad:</strong> façade de catálogos maestros.</p>
+            <p><strong>Métodos relevantes:</strong> <code>ctrCatalogoCentro</code>, <code>ctrCatalogoPais</code>, <code>ctrCatalogoEstado</code>, <code>ctrCatalogoMunicipio</code>, <code>ctrCatalogoDelito</code>, <code>ctrCatalogoEscolar</code>, <code>ctrCatalogoParentesco</code>, <code>ctrCatalogoOcupacion</code>, <code>ctrCatalogoReligion</code>, <code>ctrCatalogoIncidencias</code>.</p>
+            <p><strong>Interacción:</strong> delega a <code>CatalogosModel</code> y normaliza tablas/flags de habilitado.</p>
+        </details>
+
+        <details>
+            <summary>controller/persona.controller.php</summary>
+            <p><strong>Responsabilidad:</strong> altas/actualizaciones de persona, domicilio, referencias, escolaridad, ocupación, generales y otros nombres.</p>
+
+            <table>
+                <thead>
+                    <tr>
+                        <th>Método</th>
+                        <th>Qué hace</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><code>ctrCrearPersona($param)</code></td>
+                        <td>Genera ID por función SQL, inserta en <code>ppl.persona</code> y devuelve el nuevo id.</td>
+                    </tr>
+                    <tr>
+                        <td><code>ctrCrearDomicilio($param,$persona)</code></td>
+                        <td>Inserta domicilio del PPL.</td>
+                    </tr>
+                    <tr>
+                        <td><code>ctrlValidarPersona($persona)</code></td>
+                        <td>Busca homónimos o coincidencias por nombre completo.</td>
+                    </tr>
+                    <tr>
+                        <td><code>ctlCrearReferencia()</code></td>
+                        <td>Arma datos desde <code>$_POST</code> y crea referencia + domicilio de referencia.</td>
+                    </tr>
+                    <tr>
+                        <td><code>ctlUpdateCaracteristica()</code></td>
+                        <td>Actualiza religión/preferencia/escolaridad/ocupación según opción.</td>
+                    </tr>
+                    <tr>
+                        <td><code>ctlUpdateDomicilio()</code></td>
+                        <td>Actualiza o crea domicilio según existencia previa.</td>
+                    </tr>
+                    <tr>
+                        <td><code>ctlUpdateGenerales()</code></td>
+                        <td>Actualiza sexo, edad, fecha de nacimiento, lugar de nacimiento y estado civil.</td>
+                    </tr>
+                    <tr>
+                        <td><code>ctlCrearOtroNom()</code></td>
+                        <td>Inserta registro en <code>ppl.otros_nombres</code>.</td>
+                    </tr>
+                </tbody>
+            </table>
+        </details>
+
+        <details>
+            <summary>controller/ppl.controller.php</summary>
+            <p><strong>Responsabilidad:</strong> consultas de perfil y búsquedas de PPL, además de egresos y cambio de status.</p>
+
+            <table>
+                <thead>
+                    <tr>
+                        <th>Método</th>
+                        <th>Qué hace</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><code>ctrConsultarppls()</code></td>
+                        <td>Construye parámetros de búsqueda simple/total/avanzada y llama a <code>pplModel::mdlConsultarPpls()</code>.</td>
+                    </tr>
+                    <tr>
+                        <td><code>ctrPerfilppl($row)</code></td>
+                        <td>Arma una estructura agregada con personales, ingreso, alias, domicilio, escolaridad, ocupación, fotos, huellas, referencias, egresos, traslados, asociación e idiomas.</td>
+                    </tr>
+                    <tr>
+                        <td><code>ctrNuevoEgreso()</code></td>
+                        <td>Inserta en <code>ppl.egresos</code> y después actualiza el status del ingreso.</td>
+                    </tr>
+                    <tr>
+                        <td><code>ctrlPersonalesppl()</code>, <code>ctrlIngresoppl()</code>, <code>ctrlProcesoppl()</code>, etc.</td>
+                        <td>Wrappers de consulta a <code>pplModel</code>.</td>
+                    </tr>
+                </tbody>
+            </table>
+        </details>
+
+        <details>
+            <summary>controller/usuarios.controller.php</summary>
+            <p><strong>Responsabilidad:</strong> alta, consulta y edición de usuarios.</p>
+            <p><strong>Flujo:</strong> valida duplicado, gestiona foto, genera hash, arma arreglo de datos y delega a <code>ModeloUsuarios</code>.</p>
+        </details>
+
+        <details>
+            <summary>controller/utils.controller.php</summary>
+            <p><strong>Responsabilidad:</strong> funciones utilitarias globales.</p>
+
+            <table>
+                <thead>
+                    <tr>
+                        <th>Función</th>
+                        <th>Qué hace</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><code>calculaedad($fechanacimiento)</code></td>
+                        <td>Calcula edad a partir de fecha YYYY-MM-DD.</td>
+                    </tr>
+                    <tr>
+                        <td><code>filesGestion($row,$dir,$pref,$ppl)</code></td>
+                        <td>Gestiona carga física de archivos a <code>uploads/expedientes/ppls/...</code>.</td>
+                    </tr>
+                    <tr>
+                        <td><code>gestionarFoto()</code></td>
+                        <td>Redimensiona y guarda foto de usuario.</td>
+                    </tr>
+                    <tr>
+                        <td><code>encriptarPass($pass)</code></td>
+                        <td>Aplica <code>crypt()</code> legacy.</td>
+                    </tr>
+                    <tr>
+                        <td><code>generarCurp(...)</code></td>
+                        <td>Usa clase <code>Curp</code> para construir CURP.</td>
+                    </tr>
+                    <tr>
+                        <td><code>formatName($ppl)</code></td>
+                        <td>Normaliza nombre para rutas/archivos.</td>
+                    </tr>
+                </tbody>
+            </table>
+        </details>
+
+        <details>
+            <summary>controller/curp.php</summary>
+            <p><strong>Responsabilidad:</strong> implementación extensa de generación, comparación y normalización de CURP.</p>
+            <p><strong>Nota:</strong> es uno de los archivos más largos del snapshot y encapsula reglas de negocio muy específicas del identificador mexicano.</p>
+        </details>
+
+        <!-- ======================================
+             models
+             aquí está la parte que toca base de datos
+        ====================================== -->
+        <h3>9.3 Models</h3>
+
+        <details>
+            <summary>model/conexion.model.php</summary>
+            <p><strong>Responsabilidad:</strong> factoría de conexiones PDO.</p>
+            <p><strong>Métodos:</strong> <code>sipemo_conexion()</code>, <code>archivo_conexion()</code>, <code>combustible_conexion()</code>.</p>
+        </details>
+
+        <details>
+            <summary>model/catalogos.model.php</summary>
+            <p><strong>Responsabilidad:</strong> consultas genéricas a catálogos.</p>
+            <p><strong>Métodos:</strong> <code>mdlCatalogo</code>, <code>mdlCatalogoEstados</code>, <code>mdlCatalogoMunicipios</code>, <code>mdlCatalogoMunicipio</code>, <code>mdlCatalogoPostal</code>, <code>mdlCatalogoDiscapacidad</code>.</p>
+        </details>
+
+        <details>
+            <summary>model/ids.model.php</summary>
+            <p><strong>Responsabilidad:</strong> ejecutar funciones SQL que devuelven IDs/objetos del lado BD.</p>
+            <p><strong>Método:</strong> <code>idObj($obj)</code>.</p>
+        </details>
+
+        <details>
+            <summary>model/usuarios.model.php</summary>
+            <p><strong>Responsabilidad:</strong> autenticación y mantenimiento de usuarios en MySQL.</p>
+
+            <table>
+                <thead>
+                    <tr>
+                        <th>Método</th>
+                        <th>Qué hace</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><code>mdlConsultarUsuario($table,$value,$idUsuario)</code></td>
+                        <td>Consulta por usuario o por id.</td>
+                    </tr>
+                    <tr>
+                        <td><code>mdlCrearUsuario($table,$datos)</code></td>
+                        <td>Inserta usuario nuevo.</td>
+                    </tr>
+                    <tr>
+                        <td><code>mdlConsultarUsuarios($table,$value)</code></td>
+                        <td>Lista usuarios.</td>
+                    </tr>
+                    <tr>
+                        <td><code>mdlPassCheck($value)</code></td>
+                        <td>Solicita a BD el hash de contraseña.</td>
+                    </tr>
+                    <tr>
+                        <td><code>mdlActualizarUsuario($table,$datos)</code></td>
+                        <td>Actualiza usuario y opcionalmente password/foto.</td>
+                    </tr>
+                    <tr>
+                        <td><code>mdlUltimoLogin($table,$value,$idUsuario)</code></td>
+                        <td>Actualiza fecha de último login.</td>
+                    </tr>
+                </tbody>
+            </table>
+        </details>
+
+        <details>
+            <summary>model/persona.model.php</summary>
+            <p><strong>Responsabilidad:</strong> escritura/actualización de entidad persona y relacionados.</p>
+            <p><strong>Tablas visibles:</strong> <code>ppl.persona</code>, <code>ppl.domicilio</code>, <code>ppl.referencias</code>, <code>ppl.domicilio_referencia</code>, <code>ppl.escolaridad</code>, <code>ppl.ocupacion</code>, <code>ppl.otros_nombres</code>.</p>
+            <p><strong>Métodos:</strong> altas, validación de homónimos y updates por sección.</p>
+        </details>
+
+        <details>
+            <summary>model/ppl.model.php</summary>
+            <p><strong>Responsabilidad:</strong> lectura agregada del expediente del PPL.</p>
+            <p><strong>Es el modelo más importante del snapshot.</strong></p>
+
+            <table>
+                <thead>
+                    <tr>
+                        <th>Método</th>
+                        <th>Qué devuelve</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><code>mdlConsultarPpls</code></td>
+                        <td>Listado de PPL por búsqueda simple/total/avanzada.</td>
+                    </tr>
+                    <tr>
+                        <td><code>mdlPreviewPpl</code></td>
+                        <td>Vista previa resumida.</td>
+                    </tr>
+                    <tr>
+                        <td><code>mdlPersonalesPpl</code></td>
+                        <td>Datos personales consolidados.</td>
+                    </tr>
+                    <tr>
+                        <td><code>mdlIngresoPpl</code></td>
+                        <td>Datos de ingreso/estatus/centro.</td>
+                    </tr>
+                    <tr>
+                        <td><code>mdlAliasPpl</code>, <code>mdlOtroNomPpl</code></td>
+                        <td>Alias y otros nombres.</td>
+                    </tr>
+                    <tr>
+                        <td><code>mdlDomicilioPpl</code></td>
+                        <td>Domicilio y ubicaciones.</td>
+                    </tr>
+                    <tr>
+                        <td><code>mdlEscolaridadPpl</code>, <code>mdlOcupacionPpl</code>, <code>mdlCaracteristicasPpl</code></td>
+                        <td>Perfil social/cultural.</td>
+                    </tr>
+                    <tr>
+                        <td><code>mdlFotosPpl</code>, <code>mdlHuellasPpl</code></td>
+                        <td>Biometría e imágenes.</td>
+                    </tr>
+                    <tr>
+                        <td><code>mdlProcesoPpl</code>, <code>mdlSentenciaPpl</code>, <code>mdlAgraviadoPpl</code>, <code>mdlLibertadesPpl</code></td>
+                        <td>Dimensión jurídica.</td>
+                    </tr>
+                    <tr>
+                        <td><code>mdlReferenciaPpl</code>, <code>mdlTrasladosPpl</code>, <code>mdlEgresosPpl</code></td>
+                        <td>Entorno social y movimientos.</td>
+                    </tr>
+                    <tr>
+                        <td><code>mdlNuevoEgreso</code>, <code>mdlUpdateEstadoPpl</code>, <code>mdlUpdateStatusIngreso</code></td>
+                        <td>Persistencia de salida/cambio de estado.</td>
+                    </tr>
+                </tbody>
+            </table>
+        </details>
+
+        <!-- ======================================
+             ajax
+             aquí están los endpoints para refrescos parciales
+        ====================================== -->
+        <h3>9.4 AJAX</h3>
+
+        <details>
+            <summary>ajax/busqueda.ajax.php</summary>
+            <p><strong>Propósito:</strong> construir dataset JSON para tabla de búsqueda de PPL.</p>
+            <p><strong>Interacción:</strong> llama <code>PplController::ctrConsultarppls()</code> y serializa filas para DataTables.</p>
+            <p><strong>Hallazgo:</strong> usa <code>$respuesta[0]</code> dentro del bucle al construir botones y status.</p>
+        </details>
+
+        <details>
+            <summary>ajax/ppls.ajax.php</summary>
+            <p><strong>Propósito:</strong> listado de PPL por centro.</p>
+            <p><strong>Interacción:</strong> instancia <code>pplModel</code>, llama <code>mdlConsultarPpls()</code> y entrega JSON tabular.</p>
+        </details>
+
+        <details>
+            <summary>ajax/ppl.ajax.php</summary>
+            <p><strong>Propósito:</strong> preview/detalles parciales por persona.</p>
+            <p><strong>Operaciones:</strong> preview, personales, domicilio, escolaridad, referencias y características.</p>
+        </details>
+
+        <details>
+            <summary>ajax/personales.ajax.php</summary>
+            <p><strong>Propósito:</strong> devuelve datos personales JSON.</p>
+            <p><strong>Observación:</strong> referencia <code>ajaxConsultarPplPreview</code> pero el método no existe en la clase mostrada.</p>
+        </details>
+
+        <details>
+            <summary>ajax/file.ajax.php</summary>
+            <p><strong>Propósito:</strong> render de tarjetas de archivos asociados al expediente.</p>
+            <p><strong>Estado:</strong> incompleto porque depende de <code>expedientes.model.php</code>, no incluido.</p>
+        </details>
+
+        <details>
+            <summary>ajax/utils.ajax.php</summary>
+            <p><strong>Propósito:</strong> utilidades AJAX como cálculo de edad y generación de CURP.</p>
+        </details>
+
+        <details>
+            <summary>ajax/usuarios.ajax.php</summary>
+            <p><strong>Propósito:</strong> consultar usuario y activar/desactivar vía AJAX.</p>
+            <p><strong>Observación:</strong> el método de activación usa tabla <code>usuarios</code> mientras el modelo visible trabaja con <code>siie_usuarios</code>; requiere validación.</p>
+        </details>
+
+        <!-- ======================================
+             layout y vistas estructurales
+             aquí están las piezas repetidas del sitio
+        ====================================== -->
+        <h3>9.5 Layout y vistas estructurales</h3>
+
+        <details>
+            <summary>view/template.view.php</summary>
+            <p><strong>Responsabilidad:</strong> layout base del sistema.</p>
+            <p><strong>Qué hace:</strong> obtiene <code>mod</code>/<code>opt</code>, arma ruta del módulo, inserta navbar/sidebar/footer, y carga scripts de plugins y scripts custom según la opción actual.</p>
+            <p><strong>Hallazgos:</strong> depende fuertemente de nombres exactos de vistas y scripts; contiene referencias a módulos/scripts no presentes.</p>
+        </details>
+
+        <details>
+            <summary>view/structure/navbar.view.php</summary>
+            <p><strong>Responsabilidad:</strong> topbar con búsqueda rápida, accesos y menú de usuario.</p>
+            <p><strong>Dependencias:</strong> usa <code>$_SESSION['MM_NOMBRE']</code>, <code>CatalogosController::ctrCatalogoCentro()</code> y referencia <code>trasladosController::ctrTrasladosPendientes()</code>.</p>
+        </details>
+
+        <details>
+            <summary>view/structure/leftSidebar.view.php</summary>
+            <p><strong>Responsabilidad:</strong> navegación lateral.</p>
+            <p><strong>Observación:</strong> concentra gran parte del mapa funcional del sistema y evidencia qué módulos dependen de backend no incluido.</p>
+        </details>
+
+        <details>
+            <summary>view/structure/footer.view.php</summary>
+            <p><strong>Responsabilidad:</strong> footer global.</p>
+        </details>
+
+        <details>
+            <summary>view/structure/ficha.view.php</summary>
+            <p><strong>Responsabilidad:</strong> ficha/resumen reusable de persona en vistas de detalle.</p>
+        </details>
+
+        <details>
+            <summary>view/structure/message.php</summary>
+            <p><strong>Responsabilidad:</strong> contenido mostrado en el modal de mejoras/cambios del login.</p>
+        </details>
+
+        <!-- ======================================
+             vistas de módulos
+             aquí ya cae cada caso de uso del sistema
+        ====================================== -->
+        <h3>9.6 Vistas de módulos</h3>
+
+        <details>
+            <summary>view/modules/Ingresos/Busqueda.view.php</summary>
+            <p><strong>Caso de uso:</strong> búsqueda simple/avanzada/por centro de PPL.</p>
+            <p><strong>Interacción:</strong> usa <code>CatalogosController</code> para poblar filtros y dispara búsquedas que terminan en <code>ajax/busqueda.ajax.php</code>.</p>
+        </details>
+
+        <details>
+            <summary>view/modules/Ingresos/NuevoIngreso.view.php</summary>
+            <p><strong>Caso de uso:</strong> captura de nuevo ingreso.</p>
+            <p><strong>Incluye:</strong> <code>homonimo.form.php</code>.</p>
+            <p><strong>Interacción:</strong> catálogos de centro, civil, etnia, país y postal; JS de ingresos; backend referenciado <code>ingresosController::ctrNuevoIngreso</code> ausente.</p>
+        </details>
+
+        <details>
+            <summary>view/modules/Ingresos/Personales.view.php</summary>
+            <p><strong>Caso de uso:</strong> mantenimiento de generales, domicilio, referencias y características del PPL.</p>
+            <p><strong>Incluye:</strong> <code>generales.form.php</code>, <code>domicilio.form.php</code>, <code>referencias.form.php</code>, <code>caracteristicas.form.php</code>.</p>
+            <p><strong>Backend visible:</strong> PersonaController y PplController.</p>
+        </details>
+
+        <details>
+            <summary>view/modules/Profile.view.php</summary>
+            <p><strong>Caso de uso:</strong> vista 360 del expediente.</p>
+            <p><strong>Interacción:</strong> consolida salida de <code>PplController::ctrPerfilppl()</code> y piezas jurídicas adicionales.</p>
+        </details>
+
+        <details>
+            <summary>view/modules/Juridico/Procesos.view.php</summary>
+            <p><strong>Caso de uso:</strong> alta y consulta de procesos, delitos, libertades y sentencias.</p>
+            <p><strong>Estado:</strong> la UI y los formularios están, pero el backend jurídico no vino en el snapshot.</p>
+        </details>
+
+        <details>
+            <summary>view/modules/Externacion.view.php</summary>
+            <p><strong>Caso de uso:</strong> registrar egreso/externación.</p>
+            <p><strong>Backend visible:</strong> usa <code>PplController::ctrNuevoEgreso()</code>.</p>
+        </details>
+
+        <details>
+            <summary>view/modules/Traslados/List.view.php</summary>
+            <p><strong>Caso de uso:</strong> listar traslados pendientes.</p>
+            <p><strong>Estado:</strong> depende de <code>trasladosController</code> ausente.</p>
+        </details>
+
+        <details>
+            <summary>view/modules/Traslados/Trasladar.view.php</summary>
+            <p><strong>Caso de uso:</strong> generar/aceptar traslado.</p>
+            <p><strong>Estado:</strong> UI visible, backend ausente.</p>
+        </details>
+
+        <details>
+            <summary>view/modules/Usuarios/Usuarios.view.php</summary>
+            <p><strong>Caso de uso:</strong> alta/edición/listado de usuarios.</p>
+            <p><strong>Backend visible:</strong> ControladorUsuarios + ModeloUsuarios + JS usuarios.</p>
+        </details>
+
+        <details>
+            <summary>view/modules/Seguridad/Incidencias.view.php y NuevaIncidencia.view.php</summary>
+            <p><strong>Caso de uso:</strong> incidencias de seguridad.</p>
+            <p><strong>Estado:</strong> incompleto por ausencia de backend.</p>
+        </details>
+
+        <details>
+            <summary>view/modules/Medica/CertIngreso.view.php</summary>
+            <p><strong>Caso de uso:</strong> ingreso/certificación médica.</p>
+            <p><strong>Estado:</strong> UI visible, backend <code>SaludController</code> ausente.</p>
+        </details>
+
+        <details>
+            <summary>view/modules/Dashboard.view.php y Dashboard.Expedientes.view.php</summary>
+            <p><strong>Caso de uso:</strong> analítica y tableros.</p>
+            <p><strong>Estado:</strong> alta dependencia de <code>EstadiscaController</code> y métricas no incluidas.</p>
+        </details>
+
+        <details>
+            <summary>view/modules/forms/*</summary>
+            <p><strong>Rol:</strong> subformularios reutilizados dentro de vistas mayores.</p>
+            <p><strong>Valor arquitectónico:</strong> separan parcialmente el HTML del caso de uso, aunque siguen altamente acoplados a variables globales y a la estructura del controlador.</p>
+        </details>
+
+        <!-- ======================================
+             javascript custom
+             aquí vive la lógica del frontend hecha a mano
+        ====================================== -->
+        <h3>9.7 JavaScript custom</h3>
+
+        <details>
+            <summary>view/custom/custom.js</summary>
+            <p><strong>Qué hace:</strong> loader global, cálculo de edad vía AJAX, navegación, cascada país/estado/municipio y utilidades comunes.</p>
+            <p><strong>Endpoints:</strong> <code>ajax/utils.ajax.php</code>, <code>ajax/catalogos.ajax.php</code> (ausente).</p>
+        </details>
+
+        <details>
+            <summary>view/custom/ingresos.js</summary>
+            <p><strong>Qué hace:</strong> controla la UX del nuevo ingreso, generación de CURP, resumen antes de guardar y validaciones visibles.</p>
+            <p><strong>Endpoints:</strong> <code>ajax/utils.ajax.php</code>, <code>ajax/ingreso.ajax.php</code> (ausente).</p>
+        </details>
+
+        <details>
+            <summary>view/custom/personales.js</summary>
+            <p><strong>Qué hace:</strong> AJAX para refrescar datos de personales y poblar selectores dependientes.</p>
+            <p><strong>Endpoints:</strong> <code>ajax/ppl.ajax.php</code>, <code>ajax/catalogos.ajax.php</code> (ausente).</p>
+        </details>
+
+        <details>
+            <summary>view/custom/juridico.js</summary>
+            <p><strong>Qué hace:</strong> lógica del módulo jurídico, especialmente cómputo/fechas de sentencia.</p>
+            <p><strong>Endpoint:</strong> <code>ajax/proceso.ajax.php</code> (ausente).</p>
+        </details>
+
+        <details>
+            <summary>view/custom/biometria.js</summary>
+            <p><strong>Qué hace:</strong> manejo de cámara, permisos, preview, captura y carga de biometría.</p>
+            <p><strong>Endpoint:</strong> <code>ajax/biometria.ajax.php</code> (ausente).</p>
+        </details>
+
+        <details>
+            <summary>view/custom/expedientes.js</summary>
+            <p><strong>Qué hace:</strong> manejo de archivos del expediente y borrado de adjuntos.</p>
+            <p><strong>Endpoints:</strong> <code>ajax/expediente.ajax.php</code> (ausente), <code>ajax/file.ajax.php</code>.</p>
+        </details>
+
+        <details>
+            <summary>view/custom/incidencias.js</summary>
+            <p><strong>Qué hace:</strong> construcción dinámica de filas editables, dueños/objetos/PPL y validación de incidencias.</p>
+            <p><strong>Endpoint:</strong> <code>ajax/incidencia.ajax.php</code> (ausente).</p>
+        </details>
+
+        <details>
+            <summary>view/custom/ppl.js</summary>
+            <p><strong>Qué hace:</strong> creación de tabla/listado y preview por centro/PPL.</p>
+            <p><strong>Endpoint:</strong> <code>ajax/ppl.ajax.php</code>.</p>
+        </details>
+
+        <details>
+            <summary>view/custom/usuarios.js</summary>
+            <p><strong>Qué hace:</strong> edición, lectura y UX del módulo de usuarios.</p>
+            <p><strong>Endpoint:</strong> <code>ajax/usuarios.ajax.php</code>.</p>
+        </details>
+
+        <details>
+            <summary>view/custom/traslados.js</summary>
+            <p><strong>Qué hace:</strong> aceptar/rechazar traslado y refrescar la página tras la operación.</p>
+            <p><strong>Endpoint:</strong> <code>ajax/traslado.ajax.php</code> (ausente).</p>
+        </details>
+
+        <details>
+            <summary>Otros JS custom</summary>
+            <p><code>educativa.js</code>, <code>estadistica.js</code>, <code>medica.js</code>, <code>search.js</code>, <code>profile.js</code>, <code>reportes.js</code>, <code>scroll.js</code> y variantes <code>.bak</code> complementan tablas, filtros, reportes y funcionalidades de apoyo.</p>
+        </details>
+
+        <!-- ======================================
+             inventario total
+             aquí cerramos con el resumen de lo que trae el proyecto
+        ====================================== -->
+        <h2 id="inventario">10. Inventario total</h2>
+
+        <div class="card">
+            <p>
+                El grueso corresponde a dependencias de <code>view/assets/</code> y su ecosistema frontend.
+                El inventario total se resume así:
+            </p>
+
+            <table>
+                <thead>
+                    <tr>
+                        <th>Categoría</th>
+                        <th>Volumen</th>
+                        <th>Comentario</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>Source app</td>
+                        <td>Entry points, controllers, models, views, JS custom</td>
+                        <td>Núcleo lógico visible del sistema.</td>
+                    </tr>
+                    <tr>
+                        <td>Vendor assets</td>
+                        <td>Bootstrap, DataTables, Select2, DatePickers, SweetAlert, ApexCharts, etc.</td>
+                    </tr>
+                    <tr>
+                        <td>Reports / FPDF</td>
+                        <td>FPDF, CSS de soporte y tutoriales</td>
+                        <td>Infraestructura de impresión/PDF.</td>
+                    </tr>
+                    <tr>
+                        <td>Fonts</td>
+                        <td>Fuentes para FPDF</td>
+                        <td>Recursos de salida PDF.</td>
+                    </tr>
+                    <tr>
+                        <td>Images / static docs</td>
+                        <td>Logos, placeholders y PDF laboral</td>
+                        <td>Activos estáticos.</td>
+                    </tr>
+                    <tr>
+                        <td>Logs</td>
+                        <td><code>log_access.log</code>, <code>log_access_falied.log</code></td>
+                        <td>Trazabilidad de login.</td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <p>
+                <strong>Observación:</strong> además del árbol principal, hay artefactos de respaldo como
+                <code>.bak</code>, <code>.old</code>, variantes de scripts y archivos AppleDouble <code>._*</code>
+                dentro de assets, lo que indica empaquetado desde entorno de escritorio y no desde un build limpio.
+            </p>
+        </div>
+
+        <!-- ======================================
+             cierre del documento
+             aquí nomás dejamos la conclusión final
+        ====================================== -->
+        <div class="card">
+            <h3>Conclusión técnica final</h3>
+            <p>
+                La base visible es una aplicación administrativa PHP clásica, funcional en su enfoque y con
+                un dominio claro alrededor del expediente penitenciario. La capa de lectura de datos PPL y
+                la gestión básica de usuarios/personales son las piezas más completas del snapshot.
+            </p>
+        </div>
+    </div>
+</body>
+</html>
